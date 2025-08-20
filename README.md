@@ -11,12 +11,12 @@ A real-time todo application consisting of a C++ WebSocket server backend and a 
 
 ## Features
 
-- ✅ Add new todos
-- ✅ Mark todos as complete/incomplete
-- ✅ Delete todos
-- ✅ Real-time synchronization across multiple clients
-- ✅ Persistent connection with automatic reconnection
-- ✅ Modern WPF UI with Material Design
+-  Add new todos
+- Mark todos as complete/incomplete
+- Delete todos
+- Real-time synchronization across multiple clients
+- Persistent connection with automatic reconnection
+- Modern WPF UI with Material Design
 
 ## Project Structure
 
@@ -274,7 +274,7 @@ cd Todo-App/Server/Build
 - [ ] Docker containerization
 - [ ] HTTPS/WSS support for production
 
-## 📞 Support
+## Support
 
 If you encounter any issues:
 1. Check the console outputs for error messages
