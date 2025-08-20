@@ -1,0 +1,10 @@
+^C:\USERS\SANI KUMAR\DESKTOP\TODO-APP\SERVER\BUILD\CMAKEFILES\A6853AEFB53321CD2102F9B453A66F62\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/SANI KUMAR/Desktop/Todo-App/Server" "-BC:/Users/SANI KUMAR/Desktop/Todo-App/Server/Build" --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file "C:/Users/SANI KUMAR/Desktop/Todo-App/Server/Build/todo-app-server.sln"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

@@ -1,0 +1,3 @@
+C:/Users/SANI KUMAR/Desktop/Todo-App/Server/Build/CMakeFiles/todo-app-server.dir
+C:/Users/SANI KUMAR/Desktop/Todo-App/Server/Build/CMakeFiles/ALL_BUILD.dir
+C:/Users/SANI KUMAR/Desktop/Todo-App/Server/Build/CMakeFiles/ZERO_CHECK.dir

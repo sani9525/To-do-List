@@ -1,0 +1,86 @@
+<Window x:Class="TodoClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Todo List Client" Height="600" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Connection Status -->
+        <TextBlock Grid.Row="0" x:Name="StatusTextBlock" 
+                   Text="Disconnected" 
+                   FontWeight="Bold" 
+                   Foreground="Red" 
+                   Margin="0,0,0,10"/>
+        
+        <!-- Add Item Section -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <TextBox Grid.Column="0" 
+                     x:Name="NewItemTextBox" 
+                     Text=""
+                     Margin="0,0,10,0"
+                     KeyDown="NewItemTextBox_KeyDown"/>
+            
+            <Button Grid.Column="1" 
+                    x:Name="AddButton"
+                    Content="Add Item"
+                    Click="AddButton_Click"
+                    IsEnabled="False"/>
+        </Grid>
+        
+        <!-- Todo List -->
+        <ListView Grid.Row="2" 
+                  x:Name="TodoListView" 
+                  SelectionMode="Single">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Status" Width="80">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding IsCompleted}" 
+                                          Checked="CheckBox_Changed"
+                                          Unchecked="CheckBox_Changed"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    
+                    <GridViewColumn Header="Description" Width="600">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Description}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsCompleted}" Value="True">
+                                                    <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                                    <Setter Property="Foreground" Value="Gray"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        
+        <!-- Footer -->
+        <TextBlock Grid.Row="3" 
+                   x:Name="ItemCountTextBlock"
+                   Text="0 items"
+                   HorizontalAlignment="Right"
+                   Margin="0,10,0,0"
+                   FontStyle="Italic"/>
+    </Grid>
+</Window>
